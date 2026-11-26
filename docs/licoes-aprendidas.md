@@ -1,27 +1,23 @@
-# Lições aprendidas
+# Armadilhas comuns e como evitar
 
-O que deu retrabalho em projetos anteriores e como a partida evita. Acrescente a cada projeto.
+Princípios gerais de projeto. Cada projeto novo começa do zero; esta lista só lembra o que costuma dar retrabalho. Acrescente aqui (de forma genérica) o que cada projeto ensinar.
 
-## App de finanças do casal (2026)
-
-| O que aconteceu | Por que custou caro | Como evitar |
+| Armadilha | Por que custa caro | Como a partida evita |
 |---|---|---|
-| A regra da fatura do cartão (automática × digitada como na planilha) só ficou clara depois de pronta | Telas, cálculos e manual refeitos | Na entrevista, para cada número que aparece na tela: "de onde ele vem? você digita ou o app calcula?" |
-| "Marcar como pago" ganhou depois a escolha de *como* pagou (PIX × cartão) | Fluxo refeito em várias telas | Mapear o ciclo de vida de cada item (previsto → pago → em qual conta) com exemplos |
-| Visão "Eu / parceiro / Casal" e mês escolhido se perdiam ao trocar de tela | Vários ajustes seguidos de navegação | Especificar o que a navegação **lembra** (filtro, período, pessoa) como critério de aceite |
-| Campo de valor mantinha o texto do mês anterior e apagou limites | Bug de dado real | Teste de "trocar de mês com o formulário aberto"; formulários ligados ao período |
-| Visual "cara de Apple" decidido depois de todas as telas | Redesenho completo | Decidir referência visual e sistema de design na partida |
-| Importação da planilha precisou de 5 recargas (categorias novas, contas, linhas especiais) | Horas de conferência | Pedir a planilha na entrevista, mapear **todas** as linhas antes de codar, e um relatório de totais por mês para a pessoa conferir |
-| Servidor nos EUA com banco em São Paulo deixava tudo lento | Mudança de região depois | Hospedagem e banco na mesma região, perto dos usuários, desde o primeiro deploy |
-| Banco gratuito pausou por inatividade e o app "caiu" | Susto e tempo perdido | Documentar limites do plano gratuito; decidir keep-alive ou plano pago antes de produção |
-| CLI de deploy em `latest` mudou de versão e as migrations pararam de chegar ao banco, sem ninguém perceber | Regras de segurança "aplicadas" que não estavam no banco | Versões travadas no CI e checar o job de deploy depois de cada merge |
-| Arquivo de ações chegou a 950 linhas | Manutenção difícil | Limite de tamanho por arquivo no `CONSTRAINTS.md` desde o início; dividir por assunto |
-| Performance só foi medida quando ficou lenta | Correções às pressas | Orçamento de performance no CI desde a primeira tela |
-| Acessibilidade e segurança auditadas só no fim | Lista de correções acumulada | `/a11y` e revisão de segurança a cada fase do plano, não só antes de produção |
+| Uma regra de negócio só aparece depois de a tela estar pronta | Telas, cálculos e documentação refeitos | Entrevista: para cada número/estado na tela, "de onde vem? quem digita? quem calcula?" |
+| O ciclo de vida de um item ganha etapas no meio do caminho | Fluxos refeitos em várias telas | Especificar o ciclo de vida completo de cada item, com exemplos |
+| Filtros e seleções se perdem ao navegar | Muitos ajustes pequenos seguidos | Critério de aceite para o que a navegação **lembra** |
+| Formulário mantém valor de outro contexto e grava errado | Dado real corrompido | Teste de troca de contexto com formulário aberto |
+| Referência visual decidida depois das telas | Redesenho completo | Decidir estilo e sistema de design na entrevista |
+| Importação de dados existentes sem mapeamento completo | Várias recargas e conferências | Pegar a fonte real na entrevista, mapear tudo antes de codar, relatório de conferência |
+| Servidor e banco em regiões diferentes | Lentidão e mudança de infraestrutura depois | Escolher região junto com a stack, perto dos usuários |
+| Limites de plano gratuito descobertos em produção | Serviço fora do ar | Registrar limites na decisão de stack |
+| Ferramentas de deploy em `latest` | Deploy quebra sem aviso | Versões travadas; conferir o deploy após cada merge |
+| Arquivos crescendo sem limite | Manutenção difícil | Limite de tamanho no `CONSTRAINTS.md` desde o início |
+| Performance, acessibilidade e segurança só no fim | Lista acumulada de correções | Medir e revisar a cada fase do plano |
 
-## Padrões que funcionaram (manter)
-- Ambientes de teste e produção separados, produção intocada até a validação.
-- Regras de acesso no banco (RLS) com testes automáticos de "quem vê o quê".
-- Pessoa valida pelo app de teste; o agente diz o que testar e o que não conseguiu testar.
-- Mensagens de erro em português claro; detalhe técnico só no log.
-- Moldura da tela instantânea e dados chegando em seguida (Cache Components na receita web).
+## Padrões que costumam funcionar
+- Ambientes de teste e produção separados; produção só depois da validação.
+- Permissões garantidas no servidor/banco, com testes automáticos de "quem vê o quê".
+- A pessoa valida pelo resultado; o agente diz o que testar e o que não conseguiu testar.
+- Mensagens de erro claras para quem usa; detalhe técnico só no log.

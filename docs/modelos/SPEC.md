@@ -5,7 +5,7 @@
 ## 1. Problema e objetivo
 - Hoje: _(como é resolvido, o que irrita)_
 - Objetivo: _(o que muda para a pessoa)_
-- Sucesso é: _(como saberemos que funcionou — ex.: "fecha o mês em 10 minutos sem abrir a planilha")_
+- Sucesso é: _(como saberemos que funcionou — ex.: "faz a tarefa X em 5 minutos, sem precisar de outra ferramenta")_
 
 ## 2. Pessoas e permissões
 | Papel | Quem | Vê | Altera |

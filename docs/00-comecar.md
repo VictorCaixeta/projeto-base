@@ -2,7 +2,7 @@
 
 Roteiro para o agente conduzir com a pessoa. Cada etapa termina com algo **aprovado** antes da próxima. O objetivo é descobrir as decisões difíceis antes do código — em projetos anteriores, quase todo retrabalho veio de uma regra que só apareceu depois de a tela estar pronta.
 
-Converse em português, uma pergunta por vez, com exemplos concretos ("quando você paga a fatura, ela já está no app ou você digita o total?"). Mostre o entendimento de volta antes de escrever qualquer documento.
+Converse em português, uma pergunta por vez, com exemplos concretos ("esse número você digita ou o sistema calcula? de onde ele vem?"). Mostre o entendimento de volta antes de escrever qualquer documento.
 
 ---
 
@@ -10,7 +10,7 @@ Converse em português, uma pergunta por vez, com exemplos concretos ("quando vo
 Objetivo: entender o que a pessoa **precisa**, não só o que ela pediu.
 
 Cubra, no mínimo:
-- **Hoje:** como resolve o problema agora (planilha, papel, outro app)? Peça um exemplo real (arquivo, print). O que funciona e deve ser mantido? O que irrita?
+- **Hoje:** como resolve o problema agora (papel, planilha, outro sistema, manualmente)? Peça um exemplo real (arquivo, print). O que funciona e deve ser mantido? O que irrita?
 - **Pessoas:** quem usa, em que aparelho (celular/computador), com que frequência, nível técnico. Há papéis diferentes (dono, parceiro, convidado, admin)? Quem vê o quê de quem?
 - **Fluxo principal:** o que a pessoa faz no dia a dia, passo a passo. E no fim do mês / da semana?
 - **Regras do negócio:** cálculos, datas, estados (pago/previsto, aberto/fechado), exceções. Para cada regra, um exemplo com números.
@@ -22,7 +22,7 @@ Cubra, no mínimo:
 Pare quando conseguir explicar o produto em 5 linhas e a pessoa disser "é isso".
 
 ## Etapa 2 — Ideia refinada (skill `idea-refine`)
-Proponha 2–3 formas de resolver (ex.: "app completo" × "planilha turbinada" × "só um painel"), com prós e contras, e **recomende uma**. Registre em `docs/ideas/`.
+Proponha 2–3 formas de resolver (ex.: "sistema completo" × "ajuste no que já existe" × "só o essencial"), com prós e contras, e **recomende uma**. Registre em `docs/ideas/`.
 
 ## Etapa 3 — Especificação (`/spec` → `SPEC.md`)
 Use o modelo `docs/modelos/SPEC.md`. Precisa ter:
@@ -40,7 +40,7 @@ Defina uma vez: testes obrigatórios (o que envolve dinheiro, datas, permissões
 ## Etapa 5 — Stack e arquitetura
 Escolha a tecnologia **a partir da especificação** (não o contrário). Para cada opção relevante: custo, onde os dados ficam, facilidade de manutenção, encaixe com o time. Recomende uma e registre a decisão em `docs/decisions/0001-stack.md` (modelo ADR).
 
-Se for web com login e dados por pessoa, a receita `docs/receitas/web-next-supabase/` já resolve: copie os arquivos e skills dela.
+Depois de escolher, procure skills oficiais da stack (ex.: `npx skills find <tecnologia>`), revise o conteúdo antes de copiar para `.claude/skills/` e registre a origem em `.claude/skills/SOURCES.md`.
 
 Escreva `docs/architecture.md` (modelo em `docs/modelos/`) com o mapa de pastas e o caminho do dado.
 

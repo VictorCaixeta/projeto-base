@@ -14,9 +14,9 @@ Conecte só o que o projeto usa. Recomendados:
 | Conector | Para quê |
 |---|---|
 | GitHub | PRs, CI, revisão — obrigatório |
-| Banco/BaaS (ex.: Supabase) | Rodar SQL no banco de **teste**, ver avisos de segurança, logs |
-| Hospedagem (ex.: Vercel) | Ver deploys, logs de erro, domínios |
-| Google Drive / Sheets | Quando os dados de origem estão em planilhas |
+| Banco de dados | Rodar SQL no banco de **teste**, ver avisos de segurança, logs |
+| Hospedagem | Ver deploys, logs de erro, domínios |
+| Armazenamento de arquivos / planilhas | Quando os dados de origem estão lá |
 
 Regra combinada no `CLAUDE.md`: SQL no banco de teste liberado; produção só com confirmação.
 
@@ -29,7 +29,7 @@ Regra combinada no `CLAUDE.md`: SQL no banco de teste liberado; produção só c
 Teste e produção **separados** (banco, hospedagem, chaves). Mesma região para servidor e banco, perto dos usuários. Anote limites do plano gratuito (pausa por inatividade, cotas).
 
 ## 5. CI mínimo
-Em todo PR: lint, tipos, testes, build e orçamento de performance. No merge: migrations/deploy no ambiente correspondente, com **versões travadas** das ferramentas. A receita web tem um `ci.yml` pronto.
+Em todo PR: lint, tipos, testes, build e orçamento de performance. No merge: migrations/deploy no ambiente correspondente, com **versões travadas** das ferramentas. Monte-o a partir do `CONSTRAINTS.md` (skill `ci-cd-and-automation`).
 
 ## 6. Nunca
 - Colar senha, token ou chave no chat.

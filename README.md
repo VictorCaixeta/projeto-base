@@ -2,7 +2,7 @@
 
 Ponto de partida para qualquer projeto novo feito com o Claude Code. Não traz código de aplicação: traz o **jeito de trabalhar** (entrevista → especificação → plano → construção em fatias → revisão → publicação), as **skills** que guiam cada etapa e as **regras** que evitam os erros de projetos anteriores.
 
-A tecnologia (web, app, automação, planilha…) é escolhida na especificação de cada projeto. Há uma receita pronta para web com Next.js + Supabase + Vercel em `docs/receitas/`.
+Não há tecnologia, código ou exemplo de nenhum projeto anterior: a stack (web, app, automação…) e todas as decisões saem da entrevista e da especificação de **cada** projeto.
 
 ## Como começar um projeto novo
 
@@ -24,9 +24,8 @@ A tecnologia (web, app, automação, planilha…) é escolhida na especificaçã
 | `CLAUDE.md` | Regras fixas do agente (branches, produção, segredos, idioma, como reportar) |
 | `docs/00-comecar.md` | Roteiro da partida: entrevista, ideia, especificação, plano, stack, ambiente |
 | `docs/modelos/` | Modelos de especificação, plano, arquitetura, qualidade e decisões (ADR) |
-| `docs/licoes-aprendidas.md` | O que deu retrabalho em projetos anteriores e como evitar |
+| `docs/licoes-aprendidas.md` | Armadilhas comuns de projeto e como a partida evita cada uma |
 | `docs/setup-ambiente.md` | Conectores, GitHub (environments, proteção de branch), nuvem do Claude, segredos |
-| `docs/receitas/` | Stacks prontas para copiar quando a especificação indicar (hoje: web Next + Supabase + Vercel) |
 | `.claude/skills/` | 26 skills de engenharia de [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) |
 | `.claude/commands/` | Atalhos: `/spec`, `/plan`, `/build`, `/test`, `/constraints`, `/revisar`, `/webperf`, `/a11y`, `/code-simplify`, `/ship` |
 | `.claude/agents/` | Revisores especializados: código, segurança, testes, acessibilidade, performance |
