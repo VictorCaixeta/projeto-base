@@ -1,0 +1,80 @@
+# Checagens em todo PR para develop/main.
+# Em push (merge) para develop → atualiza o banco de TESTE; para main → banco de PRODUÇÃO.
+name: CI e banco
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: gf_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/gf_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run db:test
+      # Regressão de performance: build e orçamento de JS por tela (scripts/bundle-budget.json).
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://ci.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+      - run: npm run perf:bundle
+
+  migrate:
+    needs: checks
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # Environments "dev" e "prod" no GitHub guardam os secrets de cada banco.
+    # Em "prod" configure "Required reviewers" para exigir aprovação antes de mexer na produção.
+    environment: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+    steps:
+      - name: Verificar secrets
+        id: secrets
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_DB_PASSWORD" ] || [ -z "$SUPABASE_PROJECT_ID" ]; then
+            echo "::warning::Secrets do Supabase não configurados no environment '${{ github.ref_name == 'main' && 'prod' || 'dev' }}'. Migrations não aplicadas."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ok == 'true'
+      - uses: supabase/setup-cli@v1
+        if: steps.secrets.outputs.ok == 'true'
+        with:
+          # Versão travada: a v3 mudou o padrão do db push (agora é o banco local) e quebrou o deploy.
+          version: 3.4.0
+      - name: Aplicar migrations
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          supabase link --project-ref "$SUPABASE_PROJECT_ID"
+          supabase db push --remote
