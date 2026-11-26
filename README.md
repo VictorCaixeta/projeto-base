@@ -26,10 +26,15 @@ Não há tecnologia, código ou exemplo de nenhum projeto anterior: a stack (web
 | `docs/modelos/` | Modelos de especificação, plano, arquitetura, qualidade e decisões (ADR) |
 | `docs/licoes-aprendidas.md` | Armadilhas comuns de projeto e como a partida evita cada uma |
 | `docs/setup-ambiente.md` | Conectores, GitHub (environments, proteção de branch), nuvem do Claude, segredos |
-| `.claude/skills/` | 26 skills de engenharia de [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) |
+| `.claude/skills/` | **Ativas:** 26 skills de engenharia ([addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), MIT) + `unslop` ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0) |
 | `.claude/commands/` | Atalhos: `/spec`, `/plan`, `/build`, `/test`, `/constraints`, `/revisar`, `/webperf`, `/a11y`, `/code-simplify`, `/ship` |
 | `.claude/agents/` | Revisores especializados: código, segurança, testes, acessibilidade, performance |
+| `docs/prompts/` | 17 prompts prontos do [vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit) (auditoria de segurança, code review, ESLint, harness…) |
+| `catalogo/` | **Guardado para ativar:** skills por stack (Vercel/React, Next.js, Supabase), plugins e ferramentas — com quando usar e conflitos |
 | `.mcp.json` | Context7: documentação atual das bibliotecas (evita o agente usar API desatualizada) |
+
+## Como as peças se juntam
+O kit reúne tudo dos repositórios acima. O núcleo (processo + qualidade + visual) fica ativo em todo projeto; o que depende da tecnologia fica no `catalogo/` e é ativado na etapa 5 da partida, depois de escolhida a stack. Assim nada de um projeto anterior influencia o próximo, e as ferramentas não brigam entre si. Detalhes em [`catalogo/README.md`](catalogo/README.md).
 
 ## Ciclo de trabalho
 

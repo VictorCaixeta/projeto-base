@@ -40,7 +40,7 @@ Defina uma vez: testes obrigatórios (o que envolve dinheiro, datas, permissões
 ## Etapa 5 — Stack e arquitetura
 Escolha a tecnologia **a partir da especificação** (não o contrário). Para cada opção relevante: custo, onde os dados ficam, facilidade de manutenção, encaixe com o time. Recomende uma e registre a decisão em `docs/decisions/0001-stack.md` (modelo ADR).
 
-Depois de escolher, procure skills oficiais da stack (ex.: `npx skills find <tecnologia>`), revise o conteúdo antes de copiar para `.claude/skills/` e registre a origem em `.claude/skills/SOURCES.md`.
+Depois de escolher, ative o que o `catalogo/` tiver para a stack (copie de `catalogo/skills/<stack>/` para `.claude/skills/`) e os plugins/conectores indicados lá. Stack fora do catálogo: `npx skills find <tecnologia>`, revise o conteúdo, copie e registre em `.claude/skills/SOURCES.md`.
 
 Escreva `docs/architecture.md` (modelo em `docs/modelos/`) com o mapa de pastas e o caminho do dado.
 
@@ -60,6 +60,8 @@ Aprovação do plano antes de começar.
 Repositório com `develop` e `main` protegidas, environments `dev`/`prod` com segredos, hospedagem de teste e produção separadas, banco de teste e de produção separados, CI com versões travadas. A pessoa cria as contas e cola as chaves nos lugares seguros; o agente nunca pede chave no chat.
 
 ## Etapa 8 — Construção
+Tela nova pronta → passe o `unslop` antes de mostrar para a pessoa, e `/a11y` no fim de cada fase.
+
 `/build` uma fatia por vez. Ao fim de cada fatia: checks verdes, publicado em teste, e um resumo para a pessoa do que testar. Funcionalidade nova no meio do caminho → mini-especificação antes.
 
 ## Depois de publicar
