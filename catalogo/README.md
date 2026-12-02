@@ -33,6 +33,7 @@ Biblioteca do [vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-codi
 | `react-web/` (Vercel) | `vercel-react-best-practices`, `composition-patterns`, `react-view-transitions`, `web-design-guidelines`, `writing-guidelines`, `react-native-skills`, `deploy-to-vercel` | React, Next, React Native, Vercel |
 | `nextjs/` (Next.js) | `next-cache-components-adoption`, `next-cache-components-optimizer`, `next-partial-prefetching-adoption`, `next-partial-prefetching-optimizer`, `next-dev-loop`, `next-bundle-optimizer` | Next.js 16.3+ |
 | `supabase/` (Supabase) | `supabase-postgres-best-practices`, `supabase` | Qualquer Postgres; Supabase |
+| `visual/` | `visual-ios`: sistema visual inspirado no iOS (claro/escuro acessível, sheets, abas flutuantes, barra lateral) para React com Tailwind ou CSS puro | Quando a especificação escolher a "cara de iPhone" como referência visual. Use **no lugar** do `unslop` para definir o estilo; o `unslop` fica só para polimento depois |
 
 Fora do catálogo de propósito (instalar só se precisar, revisando antes): `vercel-optimize` (muitos scripts) e `vercel-cli-with-tokens` (lida com tokens) — `npx skills add vercel-labs/agent-skills --skill <nome>`.
 
