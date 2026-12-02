@@ -6,16 +6,35 @@ Não há tecnologia, código ou exemplo de nenhum projeto anterior: a stack (web
 
 ## Como começar um projeto novo
 
-1. No GitHub, clique em **Use this template** → crie o repositório do projeto (privado).
-2. Abra o repositório no Claude Code (computador ou claude.ai/code).
-3. Cole o prompt de partida:
+Você não mexe neste repositório: cria uma **cópia nova** dele para cada projeto. A cópia é sua, independente, e pode ser privada.
 
-   ```text
-   Leia docs/00-comecar.md e conduza a partida deste projeto comigo, etapa por etapa.
-   Ideia: [em 2 ou 3 frases: o que é, para quem, que problema resolve].
-   ```
+### Passo 1 — Criar o repositório do projeto a partir deste modelo
+1. Entre na sua conta do GitHub e abra esta página do `projeto-base`.
+2. No topo, à direita (ao lado do botão **Code**), clique no botão verde **Use this template** → **Create a new repository**.
+3. Preencha:
+   - **Owner:** a sua conta;
+   - **Repository name:** o nome do projeto novo (ex.: `app-da-academia`);
+   - **Description:** opcional;
+   - **Private** — marque, para só você ver o projeto;
+   - **Include all branches:** deixe desmarcado.
+4. Clique em **Create repository**. Pronto: o projeto novo já nasce com tudo deste kit (skills, regras, roteiro e modelos), sem o histórico daqui.
 
-4. Responda à entrevista. Nada de código antes de você aprovar a especificação (`SPEC.md`) e o plano (`tasks/plan.md`).
+> Não aparece o botão **Use this template**? Use o caminho alternativo: no terminal, `npx degit VictorCaixeta/projeto-base nome-do-projeto`, depois crie um repositório privado vazio no GitHub (botão **+** no topo → **New repository**) e envie a pasta para ele (`git init`, `git add .`, `git commit -m "início"`, `git remote add origin <url>`, `git push -u origin main`).
+
+### Passo 2 — Abrir o projeto novo no Claude Code
+- **No navegador ou no app (claude.ai/code):** inicie uma sessão nova e, na escolha de repositório, selecione o projeto que você acabou de criar.
+- **No computador (terminal):** `git clone https://github.com/<sua-conta>/<nome-do-projeto>`, depois `cd <nome-do-projeto>` e `claude`.
+
+### Passo 3 — Colar o prompt de partida
+Na conversa com o Claude, cole (trocando a segunda linha pela sua ideia):
+
+```text
+Leia docs/00-comecar.md e conduza a partida deste projeto comigo, etapa por etapa.
+Ideia: [em 2 ou 3 frases: o que é, para quem, que problema resolve].
+```
+
+### Passo 4 — Responder à entrevista
+O Claude faz uma pergunta por vez. Nada de código antes de você aprovar a especificação (`SPEC.md`) e o plano (`tasks/plan.md`).
 
 ## O que vem pronto
 
