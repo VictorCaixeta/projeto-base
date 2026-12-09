@@ -45,7 +45,7 @@ O Claude faz uma pergunta por vez. Nada de código antes de você aprovar a espe
 | `docs/modelos/` | Modelos de especificação, plano, arquitetura, qualidade e decisões (ADR) |
 | `docs/licoes-aprendidas.md` | Armadilhas comuns de projeto e como a partida evita cada uma |
 | `docs/setup-ambiente.md` | Conectores, GitHub (environments, proteção de branch), nuvem do Claude, segredos |
-| `.claude/skills/` | **Ativas:** 26 skills de engenharia ([addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), MIT) + `unslop` ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0) |
+| `.claude/skills/` | **Ativas:** 25 skills de engenharia de [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT), 14 de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) e `unslop` ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0). Onde os dois autores tinham a mesma função, ficou a melhor de cada — ver `catalogo/README.md` |
 | `.claude/commands/` | Atalhos: `/spec`, `/plan`, `/build`, `/test`, `/constraints`, `/revisar`, `/webperf`, `/a11y`, `/code-simplify`, `/ship` |
 | `.claude/agents/` | Revisores especializados: código, segurança, testes, acessibilidade, performance |
 | `docs/prompts/` | 17 prompts prontos do [vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit) (auditoria de segurança, code review, ESLint, harness…) |
@@ -58,8 +58,10 @@ O kit reúne tudo dos repositórios acima. O núcleo (processo + qualidade + vis
 ## Ciclo de trabalho
 
 ```
-ENTREVISTA → IDEIA → ESPECIFICAÇÃO → PLANO → CONSTRUIR (fatias) → TESTAR → REVISAR → PUBLICAR
- interview-me  idea-refine  /spec       /plan     /build            /test     /revisar   /ship
+ENTREVISTA → IDEIA → TESTAR O PLANO → ESPECIFICAÇÃO → PLANO → CONSTRUIR (fatias) → TESTAR → REVISAR → PUBLICAR
+ interview-me  idea-refine  grill-with-docs   /spec          /plan     /build            /test     /revisar   /ship
+
+No caminho: `teach` (aprender um conceito), `wait-what` ("explica de novo, mais simples"), `diagnosing-bugs` (bug difícil), `prototype` (testar uma ideia descartável), `research` (pesquisar em fontes confiáveis), `wizard` (passo a passo do que só você pode fazer: contas, chaves, painéis), `handoff` (passar o trabalho para outra sessão) e `retro` (o que aprendemos).
 ```
 
 Depois da partida, cada pedido novo passa pelo tamanho certo de processo: ajuste pequeno vai direto; funcionalidade nova ganha uma mini-especificação e plano; mudança grande volta para `/spec`.

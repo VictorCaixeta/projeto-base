@@ -3,7 +3,7 @@
 > Copie para `docs/architecture.md` na etapa 5. Descreva o que **existe**, não o futuro.
 
 ## Stack
-_(linguagem, framework, banco, hospedagem, versões, região — e por quê; detalhes da escolha em docs/decisions/0001-stack.md)_
+_(linguagem, framework, banco, hospedagem, versões, região — e por quê; detalhes da escolha em docs/adr/0001-stack.md)_
 
 ## Mapa do código
 ```
