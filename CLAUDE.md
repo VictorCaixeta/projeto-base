@@ -34,4 +34,4 @@
 Rodar os checks do projeto (lint, tipos, testes, build — ver `docs/quality.md`), reler o próprio diff procurando o que quebraria, e escrever no PR o que foi testado.
 
 ## Skills e comandos
-Skills em `.claude/skills/` entram sozinhas pelo assunto. Atalhos: `/spec`, `/plan`, `/build`, `/test`, `/constraints`, `/revisar`, `/webperf`, `/a11y`, `/code-simplify`, `/ship`. Revisores em `.claude/agents/` para revisão independente de mudanças grandes.
+Skills em `.claude/skills/` entram sozinhas pelo assunto (origem e escolhas em `.claude/skills/SOURCES.md` e `catalogo/README.md`). Se a pessoa não entendeu uma explicação, use `wait-what`; para ensinar um conceito, `teach`; para passar o trabalho a outra sessão, `handoff`. Atalhos: `/spec`, `/plan`, `/build`, `/test`, `/constraints`, `/revisar`, `/webperf`, `/a11y`, `/code-simplify`, `/ship`. Revisores em `.claude/agents/` para revisão independente de mudanças grandes.

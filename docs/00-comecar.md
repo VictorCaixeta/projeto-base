@@ -24,6 +24,9 @@ Pare quando conseguir explicar o produto em 5 linhas e a pessoa disser "é isso"
 ## Etapa 2 — Ideia refinada (skill `idea-refine`)
 Proponha 2–3 formas de resolver (ex.: "sistema completo" × "ajuste no que já existe" × "só o essencial"), com prós e contras, e **recomende uma**. Registre em `docs/ideas/`.
 
+## Etapa 2b — Testar a ideia escolhida (skill `grill-with-docs`)
+Antes de especificar, passe a ideia escolhida por uma rodada de perguntas duras (cada uma com resposta recomendada) para achar furos: casos-limite, exceções, "e se…". Ao mesmo tempo, registre o vocabulário do produto em `GLOSSARY.md` e as decisões difíceis de desfazer em `docs/adr/`.
+
 ## Etapa 3 — Especificação (`/spec` → `SPEC.md`)
 Use o modelo `docs/modelos/SPEC.md`. Precisa ter:
 - problema, público e o que é sucesso;
@@ -38,7 +41,7 @@ Revise com a pessoa seção por seção. **Aprovação explícita** antes de seg
 Defina uma vez: testes obrigatórios (o que envolve dinheiro, datas, permissões), acessibilidade, performance (tamanho por tela, tempo de carregamento), segurança, tamanho máximo de arquivo. Cada número com o comando que mede.
 
 ## Etapa 5 — Stack e arquitetura
-Escolha a tecnologia **a partir da especificação** (não o contrário). Para cada opção relevante: custo, onde os dados ficam, facilidade de manutenção, encaixe com o time. Recomende uma e registre a decisão em `docs/decisions/0001-stack.md` (modelo ADR).
+Escolha a tecnologia **a partir da especificação** (não o contrário). Para cada opção relevante: custo, onde os dados ficam, facilidade de manutenção, encaixe com o time. Recomende uma e registre a decisão em `docs/adr/0001-stack.md` (modelo ADR).
 
 Depois de escolher, ative o que o `catalogo/` tiver para a stack (copie de `catalogo/skills/<stack>/` para `.claude/skills/`) e os plugins/conectores indicados lá. Stack fora do catálogo: `npx skills find <tecnologia>`, revise o conteúdo, copie e registre em `.claude/skills/SOURCES.md`.
 

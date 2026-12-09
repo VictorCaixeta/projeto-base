@@ -7,7 +7,19 @@ O kit junta o melhor de vários repositórios. Uma parte fica **sempre ativa**; 
 |---|---|---|
 | 26 skills do ciclo completo (entrevista, ideia, spec, plano, TDD, fatias, debug, revisão, simplificação, segurança, performance, acessibilidade, UI, API, CI/CD, observabilidade, docs/ADR, git, migração, lançamento…) + 10 comandos + 5 revisores | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
 | `unslop`: tira a "cara de feito por IA" das telas (espaçamento, cor, ícones, texto, tipografia, movimento) e gera vídeo antes/depois | [heydamir/unslop](https://github.com/heydamir/unslop) | CC BY 4.0 (citar o autor) |
+| 14 skills de Matt Pocock: `grilling` + `grill-with-docs` + `domain-modeling` (testar um plano e já registrar glossário e decisões), `diagnosing-bugs`, `teach`, `wait-what`, `handoff`, `wizard`, `prototype`, `research`, `retro`, `improve-codebase-architecture` + `codebase-design`, `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT |
 | Context7 (`.mcp.json`): documentação atual de qualquer biblioteca | [upstash/context7](https://github.com/upstash/context7) | — |
+
+### Quando os dois autores tinham a mesma função: qual ficou e por quê
+| Função | Ficou | Guardada no catálogo | Por quê |
+|---|---|---|---|
+| Entender o que a pessoa quer | `interview-me` (Addy) | `grill-me` (Matt) | Uma pergunta por vez, com palpite, focada na **intenção** ("o que você quer de verdade"): ideal para a partida com quem não é técnico. O `grilling` do Matt também ficou ativo, mas com outro papel: **testar um plano já decidido** (perguntas em rodadas, com resposta recomendada) |
+| Especificação | `spec-driven-development` (Addy) | `to-spec`, `to-tickets` (Matt) | A do Addy grava o `SPEC.md`, tem portões de aprovação e "spec delta" para mudanças; a do Matt publica num gerenciador de tarefas (issue tracker), que o kit não usa |
+| Testes (TDD) | `test-driven-development` (Addy) | `tdd` (Matt) | A do Addy é mais completa: descobre a stack, padrão "prove o bug com um teste", pirâmide de testes e testes no navegador. A do Matt é excelente e enxuta, mas exige combinar as "costuras" de teste com a pessoa a cada vez |
+| Revisão de código | `code-review-and-quality` (Addy) | `code-review` (Matt) | A do Addy revisa em 5 eixos (correção, legibilidade, arquitetura, **segurança, performance**) e funciona sozinha; a do Matt compara com padrões do repositório e com a issue de origem, e depende do issue tracker |
+| Bug difícil | `diagnosing-bugs` (Matt) | `debugging-and-error-recovery` (Addy, em `catalogo/skills/substituidas/`) | A do Matt é mais rigorosa: só levanta hipótese depois de ter um teste que reproduz o bug, reduz o caso ao mínimo, testa 3–5 hipóteses ranqueadas, esconde segredos nos logs e limpa tudo no fim |
+
+As demais do Matt (`implement`, `implement-spec`, `triage`, `wayfinder`, `pr`, `ask-matt`, `setup-matt-pocock-skills`, `to-questionnaire`) dependem do fluxo com issue tracker dele: ficam em `catalogo/skills/mattpocock/` para projetos que usarem GitHub Issues/Linear.
 
 ## Prompts prontos (`docs/prompts/`)
 Biblioteca do [vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit) (MIT). Cole o prompt na conversa quando precisar:
