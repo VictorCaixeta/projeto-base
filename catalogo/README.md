@@ -46,6 +46,7 @@ Biblioteca do [vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-codi
 | `nextjs/` (Next.js) | `next-cache-components-adoption`, `next-cache-components-optimizer`, `next-partial-prefetching-adoption`, `next-partial-prefetching-optimizer`, `next-dev-loop`, `next-bundle-optimizer` | Next.js 16.3+ |
 | `supabase/` (Supabase) | `supabase-postgres-best-practices`, `supabase` | Qualquer Postgres; Supabase |
 | `visual/` | `visual-ios`: sistema visual inspirado no iOS (claro/escuro acessível, sheets, abas flutuantes, barra lateral) para React com Tailwind ou CSS puro | Quando a especificação escolher a "cara de iPhone" como referência visual. Use **no lugar** do `unslop` para definir o estilo; o `unslop` fica só para polimento depois |
+| `visual/` | `liquid-glass`: componentes React de vidro com refração de verdade (Liquid Glass do iOS 26, desenhado em WebGL2) — [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass), MIT | **Camada opcional por cima da `visual-ios`**, só em React 19 + Tailwind v4 e só em 2–3 elementos de destaque (barra de abas, seletor, um cartão sobre imagem). Biblioteca nova, de um autor só, com dependências em beta: siga `visual-ios/references/liquid-glass.md` para decidir e conferir contraste e performance |
 
 Fora do catálogo de propósito (instalar só se precisar, revisando antes): `vercel-optimize` (muitos scripts) e `vercel-cli-with-tokens` (lida com tokens) — `npx skills add vercel-labs/agent-skills --skill <nome>`.
 
