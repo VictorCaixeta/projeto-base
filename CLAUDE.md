@@ -20,6 +20,12 @@
 - Dúvida que muda o resultado → pergunte. Dúvida com resposta óbvia → decida, siga e avise.
 - Construa em fatias pequenas e verificáveis (skill `incremental-implementation`); cada fatia testada antes da próxima.
 
+## Revisão com olhos novos (plugin EGM)
+- **Plano grande ou delicado** (dinheiro, permissões, dados de pessoas): antes de pedir a aprovação, sugira a revisão com `/egm:egm-review <arquivo>`.
+- **Antes de produção:** sugira `/egm:egm-drift-report docs/` para achar documento que não bate com o código.
+- Quem digita esses comandos é a pessoa: o plugin não deixa o agente chamá-los sozinho. Se ela pedir em português, leia o `SKILL.md` correspondente na pasta do plugin e siga.
+- Só esses dois. Ideia, especificação e plano continuam com `idea-refine`, `/spec` e `/plan`. A revisão abre vários agentes (gasta mais), então não use em ajuste pequeno. Ela não substitui testes nem `/revisar`.
+
 ## Regras fixas
 - Fluxo de branches: `feat/*` → PR → `develop` (teste) → PR → `main` (produção). **Nunca** commit ou push direto em `main`.
 - Produção só muda quando a pessoa pedir explicitamente, depois de validar em teste.

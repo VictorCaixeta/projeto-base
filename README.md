@@ -44,6 +44,8 @@ O Claude faz uma pergunta por vez. Nada de código antes de você aprovar a espe
 | `docs/00-comecar.md` | Roteiro da partida: entrevista, ideia, especificação, plano, stack, ambiente |
 | `docs/modelos/` | Modelos de especificação, plano, arquitetura, qualidade e decisões (ADR) |
 | `docs/licoes-aprendidas.md` | Armadilhas comuns de projeto e como a partida evita cada uma |
+| `docs/atualizar-projeto.md` | Trazer as novidades do kit para um projeto que já começou |
+| `.claude/settings.json` | Liga o plugin EGM (revisão do plano por agentes que não viram a conversa) |
 | `docs/setup-ambiente.md` | Conectores, GitHub (environments, proteção de branch), nuvem do Claude, segredos |
 | `.claude/skills/` | **Ativas:** 25 skills de engenharia de [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT), 14 de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) e `unslop` ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0). Onde os dois autores tinham a mesma função, ficou a melhor de cada — ver `catalogo/README.md` |
 | `.claude/commands/` | Atalhos: `/spec`, `/plan`, `/build`, `/test`, `/constraints`, `/revisar`, `/webperf`, `/a11y`, `/code-simplify`, `/ship` |
@@ -65,6 +67,14 @@ No caminho: `teach` (aprender um conceito), `wait-what` ("explica de novo, mais 
 ```
 
 Depois da partida, cada pedido novo passa pelo tamanho certo de processo: ajuste pequeno vai direto; funcionalidade nova ganha uma mini-especificação e plano; mudança grande volta para `/spec`.
+
+## Já comecei um projeto. Como trago as novidades?
+Seu projeto é uma cópia: o que entra no kit depois não chega sozinho. Abra o seu projeto no Claude Code e cole:
+
+```text
+Atualize este projeto com as novidades do kit https://github.com/VictorCaixeta/projeto-base.
+Leia docs/atualizar-projeto.md do kit e siga. Me mostre a lista do que mudaria e espere eu escolher antes de alterar qualquer arquivo.
+```
 
 ## Manter o kit atualizado
 
