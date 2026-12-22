@@ -35,7 +35,7 @@ Use o modelo `docs/modelos/SPEC.md`. Precisa ter:
 - papéis e permissões (quem vê, quem altera);
 - o que fica de fora e perguntas em aberto.
 
-Revise com a pessoa seção por seção. **Aprovação explícita** antes de seguir.
+Revise com a pessoa seção por seção. Se o projeto envolve dinheiro, permissões ou dados de pessoas, sugira a revisão com olhos novos (`/egm:egm-review SPEC.md`) e resolva o que ela achar. **Aprovação explícita** antes de seguir.
 
 ## Etapa 4 — Padrão de qualidade (`/constraints` → `CONSTRAINTS.md`)
 Defina uma vez: testes obrigatórios (o que envolve dinheiro, datas, permissões), acessibilidade, performance (tamanho por tela, tempo de carregamento), segurança, tamanho máximo de arquivo. Cada número com o comando que mede.
@@ -68,4 +68,4 @@ Tela nova pronta → passe o `unslop` antes de mostrar para a pessoa, e `/a11y` 
 `/build` uma fatia por vez. Ao fim de cada fatia: checks verdes, publicado em teste, e um resumo para a pessoa do que testar. Funcionalidade nova no meio do caminho → mini-especificação antes.
 
 ## Depois de publicar
-`/ship` antes de produção (checklist). Cada lição nova vai para `docs/licoes-aprendidas.md` do **kit**, para o próximo projeto já nascer sabendo.
+`/egm:egm-drift-report docs/` (documentos × código) e `/ship` (checklist) antes de produção. Novidades do kit: `docs/atualizar-projeto.md`. Cada lição nova vai para `docs/licoes-aprendidas.md` do **kit**, para o próximo projeto já nascer sabendo.

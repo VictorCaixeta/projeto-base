@@ -8,6 +8,7 @@ O kit junta o melhor de vários repositórios. Uma parte fica **sempre ativa**; 
 | 26 skills do ciclo completo (entrevista, ideia, spec, plano, TDD, fatias, debug, revisão, simplificação, segurança, performance, acessibilidade, UI, API, CI/CD, observabilidade, docs/ADR, git, migração, lançamento…) + 10 comandos + 5 revisores | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
 | `unslop`: tira a "cara de feito por IA" das telas (espaçamento, cor, ícones, texto, tipografia, movimento) e gera vídeo antes/depois | [heydamir/unslop](https://github.com/heydamir/unslop) | CC BY 4.0 (citar o autor) |
 | 14 skills de Matt Pocock: `grilling` + `grill-with-docs` + `domain-modeling` (testar um plano e já registrar glossário e decisões), `diagnosing-bugs`, `teach`, `wait-what`, `handoff`, `wizard`, `prototype`, `research`, `retro`, `improve-codebase-architecture` + `codebase-design`, `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT |
+| Plugin EGM, "elefante e peixinho" (`.claude/settings.json`): agentes **sem a conversa** revisam o plano e apontam o que ficou subentendido; também compara documentos com o código. Não é produto oficial do Google. Quando usar: `CLAUDE.md` | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | Apache 2.0 |
 | Context7 (`.mcp.json`): documentação atual de qualquer biblioteca | [upstash/context7](https://github.com/upstash/context7) | — |
 
 ### Quando os dois autores tinham a mesma função: qual ficou e por quê
@@ -56,7 +57,6 @@ Para outras stacks: `npx skills find <tecnologia>`, revisar o conteúdo, copiar 
 | Ferramenta | O que faz | Quando vale | Cuidado |
 |---|---|---|---|
 | Superpowers (`/plugin install superpowers@claude-plugins-official`) | Processo: brainstorm, plano, TDD, debug | Se preferir o fluxo dele ao do Addy | **Escolha um dos dois** (Superpowers ou Addy), não ambos |
-| EGM, "elefante e peixinho" ([google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model), Apache 2.0; não é produto oficial do Google) | Um agente com todo o contexto escreve a especificação; outros, **sem ver a conversa**, revisam procurando o que ficou subentendido. Também compara documentos com o código (`egm-drift-report`) | Especificação grande ou cara de errar (dinheiro, permissões, dados); documentação que pode ter ficado velha | Repete parte do que `spec-driven-development` e `doubt-driven-development` já fazem: use só `egm-review` e `egm-drift-report`, não o fluxo inteiro. Abre vários agentes por revisão e gasta mais. Instalar: `claude plugin marketplace add google/elephant-goldfish-model` e `claude plugin install egm@egm` |
 | Chrome DevTools MCP | Agente vê console, rede e performance de um Chrome real | Depurar UI e medir performance | Precisa de Chrome; na nuvem, Playwright já resolve o básico |
 | agent-browser | Navegador para o agente (árvore de acessibilidade) | Testes de fluxo de UI | Igual acima |
 | Sentry MCP | Erros de produção com contexto | Quando o projeto usar Sentry | — |
