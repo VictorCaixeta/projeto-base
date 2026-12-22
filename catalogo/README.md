@@ -67,3 +67,27 @@ Para outras stacks: `npx skills find <tecnologia>`, revisar o conteúdo, copiar 
 
 ## Conectores do claude.ai
 GitHub (sempre), banco de dados, hospedagem, Google Drive/Sheets, e o que o projeto usar. Ver `docs/setup-ambiente.md`.
+
+## Referências de design (sites para consultar, nada a instalar)
+Sites para buscar ideia e conferir padrão antes de desenhar uma tela. Avaliados em dez/2026; preços e licenças mudam, confira antes de copiar código.
+
+| Site | O que tem | Quando usar | Custo |
+|---|---|---|---|
+| [60fps.design](https://60fps.design) | Animações reais de apps de iPhone, quadro a quadro (tem MCP) | Movimento e microinterações; combina com `visual-ios` | Parte grátis |
+| [bencho.dev](https://bencho.dev) | Componentes React interativos com código para copiar (gráfico de rosca, anel, quadro de tarefas, planner) | Gráficos e interações de painel | Grátis para ver e copiar |
+| [boardui.com](https://boardui.com) | Sistema visual de painéis (React 19 + Tailwind v4, 19 cartões de gráfico) | Ideia de cartões de gráfico; adotar inteiro só se o projeto não tiver visual próprio | Grátis + Pro |
+| [affectui.com](https://affectui.com) | Componentes para produtos com agentes de IA (chat, aprovações, rastros) | Projeto que mostra um agente trabalhando | 75 grátis + pago |
+| [horizonx.so](https://horizonx.so) | Kits de UI, fundos animados (shaders), mockups, Figma | Página de apresentação com impacto visual | US$ 24,99/mês |
+| [saaspo.com](https://saaspo.com) | Galeria dos melhores sites de produtos SaaS | Site de venda do produto | Grátis |
+| [land-book.com](https://land-book.com) | Galeria de sites, seções e telas de celular | Página de apresentação, seções específicas | Grátis + Pro |
+| [inspora.design](https://inspora.design) | Inspiração de sites, logos e ícones de app | Identidade visual e ícone | Grátis + Pro |
+| [footer.design](https://footer.design) | Galeria só de rodapés | Rodapé do site | Grátis |
+
+Na partida (`docs/00-comecar.md`), use estas referências na etapa de visual; num projeto em andamento, só quando a especificação pedir uma tela nova ou um site de apresentação.
+
+## Como o kit cresce
+Achou um repositório, skill, site ou ferramenta? Mande para o agente avaliar. Ele responde se vale para o kit, onde entra (sempre ativo, catálogo ou referência) e por quê, e registra aqui com origem, licença e quando usar. O que não entrar fica de fora com o motivo, para não reavaliar de novo:
+
+| Avaliado e não entrou | Por quê |
+|---|---|
+| _(vazio por enquanto)_ | |
